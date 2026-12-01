@@ -86,7 +86,7 @@ Other files must be added as markdown.
 This repository uses webhooks to trigger automatic deployments. There are 2 triggers:
 
 1. When there's a change to the master branch, that branch will automatically be deployed to the acceptance environment.
-2. When a release is done, the tag corresponding to the release will automatically be deployed to the production environment.
+2. When a release is done, that release will automatically be deployed to the production environment.
 
 ### ⚙️ How it Works
 
@@ -124,10 +124,9 @@ Keep in mind that:
 1. The deployment server listens to `push` events of the master branch only. GitHub will also send a webhook message 
 when a change to any another branch is done, but those will not trigger any deployments.
 
-2. The deployment server listens to `release.release` and `release.deleted` events. Other release events (e.g.
-`release.edit` or `release.published`) are ignored. For both release events we check with GitHub what the tag is of the
-latest release and then build and deploy that. For deleted releases this means we automatically deploy the previous 
-release.
+2. The deployment server listens to `release.release` events. Other release events (e.g.
+`release.edit`, `release.published` or `release.deleted`) are ignored. For the release event we check with GitHub what the tag is of the
+latest release and then build and deploy that. 
    
 3. While testing we noticed that sometimes sending a webhook message fails with error `We couldn't deliver this payload:
 failed to connect to host`. When this happens the Europeana server didn't receive the message but you can click on 
